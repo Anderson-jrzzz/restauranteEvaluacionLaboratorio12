@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title>Nueva Asignación - Sabor Gourmet</title>
+</head>
+<body>
+
+<main>
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+        <h1>➕ Nueva Asignación de Mesa</h1>
+        <p>Asigna una mesa disponible a un cliente</p>
+    </div>
+
+    <!-- Error Message -->
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        ❌ <strong>Error:</strong> <span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-custom fade-in-up">
+        <form th:action="@{/asignaciones/asignar}" method="post">
+
+            <!-- Selección de Cliente -->
+            <h5 class="mb-3" style="color: var(--primary-brown); border-bottom: 2px solid var(--accent-gold); padding-bottom: 0.5rem;">
+                👤 Seleccionar Cliente
+            </h5>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <span class="icon-decoration">👥</span> Cliente
+                </label>
+                <select class="form-select" name="idCliente" required>
+                    <option value="">-- Seleccione un cliente --</option>
+                    <option th:each="cliente : ${clientes}" 
+                            th:value="${cliente.idCliente}"
+                            th:text="${cliente.nombreCompleto + ' - DNI: ' + cliente.dni}">
+                    </option>
+                </select>
+                <small class="form-text text-muted">
+                    💡 Si el cliente no está registrado, <a th:href="@{/clientes/nuevo}">regístralo aquí</a>
+                </small>
+            </div>
+
+            <!-- Selección de Mesa -->
+            <h5 class="mb-3" style="color: var(--primary-brown); border-bottom: 2px solid var(--accent-gold); padding-bottom: 0.5rem;">
+                🪑 Seleccionar Mesa Disponible
+            </h5>
+
+            <div class="mb-4" th:if="${#lists.isEmpty(mesas)}">
+                <div class="alert alert-warning">
+                    ⚠️ <strong>No hay mesas disponibles en este momento.</strong><br>
+                    Todas las mesas están ocupadas, reservadas o en mantenimiento.
+                </div>
+                <a th:href="@{/asignaciones}" class="btn btn-secondary-custom">
+                    ← Volver a Asignaciones
+                </a>
+            </div>
+
+            <div class="mb-4" th:if="${!#lists.isEmpty(mesas)}">
+                <label class="form-label">
+                    <span class="icon-decoration">🪑</span> Mesa
+                </label>
+                <select class="form-select" name="idMesa" required>
+                    <option value="">-- Seleccione una mesa --</option>
+                    <option th:each="mesa : ${mesas}" 
+                            th:value="${mesa.idMesa}"
+                            th:text="'Mesa ' + ${mesa.numero} + ' - Capacidad: ' + ${mesa.capacidad} + ' personas'">
+                    </option>
+                </select>
+                <small class="form-text text-muted">
+                    💡 Solo se muestran las mesas con estado "DISPONIBLE"
+                </small>
+            </div>
+
+            <!-- Información del Proceso -->
+            <div class="alert alert-info">
+                <h6>ℹ️ ¿Qué sucede al asignar?</h6>
+                <ul class="mb-0">
+                    <li>Se crea un registro de asignación con fecha y hora actual</li>
+                    <li>La mesa seleccionada cambia automáticamente a estado <strong>"OCUPADA"</strong></li>
+                    <li>El cliente queda vinculado a la mesa hasta finalizar el servicio</li>
+                    <li>Podrás finalizar el servicio desde la lista de asignaciones activas</li>
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-4" th:if="${!#lists.isEmpty(mesas)}">
+                <button type="submit" class="btn btn-success-custom me-2">
+                    ✅ Asignar Mesa
+                </button>
+                <a th:href="@{/asignaciones}" class="btn btn-secondary-custom">
+                    ❌ Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card-custom">
+                <h6>📊 Mesas Disponibles</h6>
+                <h2 class="mb-0" style="color: var(--accent-gold);" th:text="${#lists.size(mesas)}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card-custom">
+                <h6>👥 Clientes Registrados</h6>
+                <h2 class="mb-0" style="color: var(--accent-gold);" th:text="${#lists.size(clientes)}">0</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="decorative-divider mt-4"></div>
+
+</main>
+
+</body>
+</html>

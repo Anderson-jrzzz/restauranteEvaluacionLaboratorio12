@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title>Mesas - Sabor Gourmet</title>
+</head>
+<body>
+
+<main>
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+        <h1>🪑 Gestión de Mesas</h1>
+        <p>Administra la disponibilidad y estado de las mesas del restaurante</p>
+    </div>
+
+    <!-- Action Button -->
+    <div class="mb-4 text-end">
+        <a th:href="@{/mesas/nuevo}" class="btn btn-primary-custom">
+            ➕ Registrar Nueva Mesa
+        </a>
+    </div>
+
+    <!-- Tables Grid -->
+    <div class="table-custom fade-in-up">
+        <table class="table table-hover mb-0">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Número de Mesa</th>
+                <th>Capacidad</th>
+                <th>Estado</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="mesa : ${mesas}">
+                <td><strong th:text="${mesa.idMesa}"></strong></td>
+                <td>
+                    <span class="icon-decoration">🪑</span>
+                    <strong>Mesa #<span th:text="${mesa.numero}"></span></strong>
+                </td>
+                <td>
+                    <span class="icon-decoration">👥</span>
+                    <span th:text="${mesa.capacidad}"></span> personas
+                </td>
+                <td>
+                    <span th:if="${mesa.estado.name() == 'DISPONIBLE'}" class="badge badge-disponible">
+                        ✅ Disponible
+                    </span>
+                    <span th:if="${mesa.estado.name() == 'OCUPADA'}" class="badge badge-ocupada">
+                        🔴 Ocupada
+                    </span>
+                    <span th:if="${mesa.estado.name() == 'RESERVADA'}" class="badge badge-reservada">
+                        ⚠️ Reservada
+                    </span>
+                    <span th:if="${mesa.estado.name() == 'MANTENIMIENTO'}" class="badge badge-inactivo">
+                        🔧 Mantenimiento
+                    </span>
+                </td>
+                <td class="text-center">
+                    <a th:href="@{'/mesas/editar/' + ${mesa.idMesa}}" 
+                       class="btn btn-sm btn-warning-custom me-1"
+                       title="Editar mesa">
+                        ✏️ Editar
+                    </a>
+                    <a th:href="@{'/mesas/eliminar/' + ${mesa.idMesa}}" 
+                       class="btn btn-sm btn-danger-custom"
+                       onclick="return confirm('¿Está seguro de eliminar esta mesa?')"
+                       title="Eliminar mesa">
+                        🗑️ Eliminar
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Decorative Divider -->
+    <div class="decorative-divider"></div>
+
+    <!-- Status Legend -->
+    <div class="card-custom p-3 mt-4">
+        <h6 class="mb-3" style="color: var(--primary-brown);">
+            <span class="icon-decoration">ℹ️</span> Leyenda de Estados
+        </h6>
+        <div class="row">
+            <div class="col-md-3">
+                <span class="badge badge-custom badge-disponible">Disponible</span>
+                <small class="d-block mt-1">Mesa lista para uso</small>
+            </div>
+            <div class="col-md-3">
+                <span class="badge badge-custom badge-ocupada">Ocupada</span>
+                <small class="d-block mt-1">Mesa en uso actualmente</small>
+            </div>
+            <div class="col-md-3">
+                <span class="badge badge-custom badge-reservada">Reservada</span>
+                <small class="d-block mt-1">Mesa con reservación</small>
+            </div>
+            <div class="col-md-3">
+                <span class="badge badge-custom badge-inactivo">Mantenimiento</span>
+                <small class="d-block mt-1">Mesa fuera de servicio</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Message -->
+    <div class="alert alert-info mt-4" role="alert">
+        <strong>💡 Tip:</strong> Actualiza el estado de las mesas en tiempo real para optimizar la gestión del restaurante.
+    </div>
+</main>
+
+</body>
+</html>

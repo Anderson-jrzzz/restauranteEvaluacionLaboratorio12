@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title>Dashboard Mozo - Sabor Gourmet</title>
+</head>
+<body>
+
+<main>
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+        <h1>🍽️ Panel de Mozo</h1>
+        <p>Bienvenido, <strong th:text="${username}"></strong></p>
+    </div>
+
+    <!-- Logout Button -->
+    <div class="mb-4">
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-danger">
+                🚪 Cerrar Sesión
+            </button>
+        </form>
+    </div>
+
+    <!-- Quick Access Cards -->
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card-custom" style="cursor: pointer;" onclick="window.location.href='/clientes'">
+                <div style="font-size: 3rem; text-align: center; margin-bottom: 15px;">👥</div>
+                <h4 style="text-align: center; color: var(--primary-brown);">Gestión de Clientes</h4>
+                <p style="text-align: center; color: var(--text-muted);">
+                    Registrar y administrar clientes del restaurante
+                </p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="/clientes" class="btn btn-primary-custom">
+                        Ver Clientes →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card-custom" style="cursor: pointer;" onclick="window.location.href='/mesas'">
+                <div style="font-size: 3rem; text-align: center; margin-bottom: 15px;">🪑</div>
+                <h4 style="text-align: center; color: var(--primary-brown);">Gestión de Mesas</h4>
+                <p style="text-align: center; color: var(--text-muted);">
+                    Administrar mesas y su disponibilidad
+                </p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="/mesas" class="btn btn-primary-custom">
+                        Ver Mesas →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card-custom" style="cursor: pointer;" onclick="window.location.href='/asignaciones'">
+                <div style="font-size: 3rem; text-align: center; margin-bottom: 15px;">🎫</div>
+                <h4 style="text-align: center; color: var(--primary-brown);">Asignaciones</h4>
+                <p style="text-align: center; color: var(--text-muted);">
+                    Asignar mesas a clientes
+                </p>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="/asignaciones" class="btn btn-primary-custom">
+                        Ver Asignaciones →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Card -->
+    <div class="alert alert-info">
+        <h5>ℹ️ Funciones del Mozo</h5>
+        <ul class="mb-0">
+            <li>Registrar nuevos clientes</li>
+            <li>Asignar mesas a los clientes</li>
+            <li>Gestionar el estado de las mesas</li>
+            <li>Finalizar servicios y liberar mesas</li>
+        </ul>
+    </div>
+
+    <div class="decorative-divider mt-4"></div>
+
+</main>
+
+</body>
+</html>

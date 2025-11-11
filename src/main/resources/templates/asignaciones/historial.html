@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title>Historial de Asignaciones - Sabor Gourmet</title>
+</head>
+<body>
+
+<main>
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+        <h1>📋 Historial de Asignaciones</h1>
+        <p>Registro completo de todas las asignaciones de mesas</p>
+    </div>
+
+    <!-- Action Button -->
+    <div class="mb-4">
+        <a th:href="@{/asignaciones}" class="btn btn-secondary-custom">
+            ← Volver a Asignaciones Activas
+        </a>
+    </div>
+
+    <!-- Historial Table -->
+    <div class="table-custom fade-in-up">
+        <table class="table table-hover mb-0">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>👤 Cliente</th>
+                <th>🪑 Mesa</th>
+                <th>🕐 Inicio</th>
+                <th>🕐 Fin</th>
+                <th>⏱️ Duración</th>
+                <th>📊 Estado</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="asignacion : ${asignaciones}">
+                <td th:text="${asignacion.idAsignacion}"></td>
+                <td>
+                    <strong th:text="${asignacion.cliente.nombreCompleto}"></strong><br>
+                    <small class="text-muted" th:text="'DNI: ' + ${asignacion.cliente.dni}"></small>
+                </td>
+                <td>
+                    <span class="badge bg-secondary">
+                        🪑 Mesa <span th:text="${asignacion.mesa.numero}"></span>
+                    </span>
+                </td>
+                <td th:text="${#temporals.format(asignacion.fechaHoraInicio, 'dd/MM/yyyy HH:mm')}"></td>
+                <td>
+                    <span th:if="${asignacion.fechaHoraFin != null}" 
+                          th:text="${#temporals.format(asignacion.fechaHoraFin, 'dd/MM/yyyy HH:mm')}"></span>
+                    <span th:if="${asignacion.fechaHoraFin == null}" class="text-muted">-</span>
+                </td>
+                <td>
+                    <span th:if="${asignacion.fechaHoraFin != null}">
+                        <span th:with="duracion=${#temporals.until(asignacion.fechaHoraInicio, asignacion.fechaHoraFin, 'MINUTES')}">
+                            <span th:if="${duracion >= 60}" th:text="${duracion / 60} + 'h ' + ${duracion % 60} + 'm'"></span>
+                            <span th:if="${duracion < 60}" th:text="${duracion} + ' min'"></span>
+                        </span>
+                    </span>
+                    <span th:if="${asignacion.fechaHoraFin == null}" class="text-muted">En curso</span>
+                </td>
+                <td>
+                    <span th:if="${asignacion.estado.name() == 'ACTIVA'}" class="badge badge-ocupada">
+                        🔴 ACTIVA
+                    </span>
+                    <span th:if="${asignacion.estado.name() == 'FINALIZADA'}" class="badge badge-disponible">
+                        ✅ FINALIZADA
+                    </span>
+                    <span th:if="${asignacion.estado.name() == 'CANCELADA'}" class="badge badge-inactivo">
+                        ❌ CANCELADA
+                    </span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(asignaciones)}">
+                <td colspan="7" class="text-center text-muted py-4">
+                    <div class="mb-2" style="font-size: 3rem;">📋</div>
+                    <p>No hay registros de asignaciones</p>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Leyenda de Estados -->
+    <div class="card-custom mt-4">
+        <h5>📊 Leyenda de Estados</h5>
+        <div class="d-flex flex-wrap gap-3">
+            <div>
+                <span class="badge badge-ocupada">🔴 ACTIVA</span>
+                <small class="text-muted ms-2">Servicio en curso</small>
+            </div>
+            <div>
+                <span class="badge badge-disponible">✅ FINALIZADA</span>
+                <small class="text-muted ms-2">Servicio completado</small>
+            </div>
+            <div>
+                <span class="badge badge-inactivo">❌ CANCELADA</span>
+                <small class="text-muted ms-2">Asignación cancelada</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="decorative-divider mt-4"></div>
+
+</main>
+
+</body>
+</html>

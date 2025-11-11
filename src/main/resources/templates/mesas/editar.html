@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title>Editar Mesa - Sabor Gourmet</title>
+</head>
+<body>
+
+<main>
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+        <h1>✏️ Editar Mesa</h1>
+        <p>Actualice la información de la mesa seleccionada</p>
+    </div>
+
+    <!-- Error Message -->
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        ❌ <strong>Error:</strong> <span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-custom fade-in-up">
+        <form th:action="@{/mesas/guardar}" th:object="${mesa}" method="post">
+            <input type="hidden" th:field="*{idMesa}">
+
+            <!-- Información de la Mesa -->
+            <h5 class="mb-3" style="color: var(--primary-brown); border-bottom: 2px solid var(--accent-gold); padding-bottom: 0.5rem;">
+                🪑 Información de la Mesa
+            </h5>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        <span class="icon-decoration">🔢</span> Número de Mesa:
+                    </label>
+                    <input type="text" th:field="*{numero}" class="form-control" 
+                           placeholder="Ej: 1, 2, 3..." required>
+                    <small class="form-text text-muted">Identificador único de la mesa</small>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">
+                        <span class="icon-decoration">👥</span> Capacidad:
+                    </label>
+                    <input type="number" th:field="*{capacidad}" class="form-control" 
+                           placeholder="Número de personas" min="1" max="20" required>
+                    <small class="form-text text-muted">Cantidad máxima de comensales</small>
+                </div>
+            </div>
+
+            <!-- Estado de la Mesa -->
+            <h5 class="mb-3 mt-4" style="color: var(--primary-brown); border-bottom: 2px solid var(--accent-gold); padding-bottom: 0.5rem;">
+                ⚡ Estado Actual
+            </h5>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <span class="icon-decoration">📊</span> Estado:
+                </label>
+                <select th:field="*{estado}" class="form-select" required>
+                    <option value="DISPONIBLE">✅ Disponible - Mesa lista para uso</option>
+                    <option value="OCUPADA">🔴 Ocupada - Mesa en uso</option>
+                    <option value="RESERVADA">⚠️ Reservada - Mesa con reservación</option>
+                    <option value="MANTENIMIENTO">🔧 Mantenimiento - Fuera de servicio</option>
+                </select>
+            </div>
+
+            <!-- Decorative Divider -->
+            <div class="decorative-divider"></div>
+
+            <!-- Action Buttons -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-success-custom me-2">
+                    💾 Actualizar Mesa
+                </button>
+                <a th:href="@{/mesas}" class="btn btn-secondary-custom">
+                    ❌ Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Help Text -->
+    <div class="alert alert-warning mt-4" role="alert">
+        <strong>⚠️ Importante:</strong> Verifique que los cambios sean correctos antes de actualizar. El estado de la mesa afecta la disponibilidad para reservaciones.
+    </div>
+</main>
+
+</body>
+</html>

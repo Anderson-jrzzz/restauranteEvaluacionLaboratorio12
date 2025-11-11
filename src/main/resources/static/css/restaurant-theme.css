@@ -1,0 +1,472 @@
+/* ========================================
+   SABOR GOURMET - RESTAURANT THEME
+   ======================================== */
+
+:root {
+    /* Paleta de colores temática de restaurante */
+    --primary-dark: #2c1810;
+    --primary-brown: #5d4037;
+    --accent-gold: #d4af37;
+    --accent-copper: #b87333;
+    --bg-cream: #faf8f3;
+    --bg-light: #f5f1e8;
+    --text-dark: #3e2723;
+    --text-light: #6d4c41;
+    --success-green: #558b2f;
+    --danger-red: #c62828;
+    --warning-amber: #f57c00;
+}
+
+/* ========================================
+   ESTILOS GENERALES
+   ======================================== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ========================================
+   HEADER & NAVBAR
+   ======================================== */
+
+.restaurant-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-brown) 100%);
+    padding: 1.5rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-bottom: 3px solid var(--accent-gold);
+}
+
+.restaurant-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--accent-gold);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.restaurant-logo:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.restaurant-tagline {
+    color: var(--bg-light);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: -0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.navbar-custom {
+    background-color: var(--primary-brown);
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-custom .nav-link {
+    color: var(--bg-light) !important;
+    font-weight: 500;
+    padding: 0.5rem 1.5rem !important;
+    margin: 0 0.25rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-custom .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-gold);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-custom .nav-link:hover {
+    background-color: rgba(212, 175, 55, 0.1);
+    color: var(--accent-gold) !important;
+}
+
+.navbar-custom .nav-link:hover::before {
+    width: 80%;
+}
+
+.navbar-custom .nav-link.active {
+    background-color: var(--accent-gold);
+    color: var(--primary-dark) !important;
+}
+
+.navbar-custom .nav-link:focus,
+.navbar-custom .nav-link:active {
+    background-color: rgba(212, 175, 55, 0.2);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.restaurant-footer {
+    background: linear-gradient(135deg, var(--primary-brown) 0%, var(--primary-dark) 100%);
+    color: var(--bg-light);
+    padding: 3rem 0 1.5rem;
+    margin-top: 4rem;
+    border-top: 3px solid var(--accent-gold);
+}
+
+.footer-section h5 {
+    color: var(--accent-gold);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.footer-section p,
+.footer-section a {
+    color: var(--bg-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: var(--accent-gold);
+}
+
+.footer-icon {
+    margin-right: 0.5rem;
+    color: var(--accent-gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    text-align: center;
+    color: var(--bg-light);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+   ======================================== */
+
+.content-wrapper {
+    min-height: calc(100vh - 400px);
+    padding: 2rem 0;
+}
+
+.page-header {
+    background: linear-gradient(135deg, var(--primary-brown) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '🍽️';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 4rem;
+    opacity: 0.15;
+}
+
+.page-header h1 {
+    font-weight: 700;
+    margin: 0;
+    font-size: 2rem;
+    color: var(--accent-gold);
+}
+
+.page-header p {
+    margin: 0.5rem 0 0;
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+/* ========================================
+   TARJETAS Y FORMULARIOS
+   ======================================== */
+
+.card-custom {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(93, 64, 55, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card-custom:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.form-custom {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(93, 64, 55, 0.1);
+}
+
+.form-custom label {
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.form-custom .form-control,
+.form-custom .form-select {
+    border: 2px solid var(--bg-light);
+    border-radius: 8px;
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.form-custom .form-control:focus,
+.form-custom .form-select:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+}
+
+/* ========================================
+   TABLAS
+   ======================================== */
+
+.table-custom {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.table-custom thead {
+    background: linear-gradient(135deg, var(--primary-brown) 0%, var(--primary-dark) 100%);
+    color: white;
+}
+
+.table-custom thead th {
+    border: none;
+    padding: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.table-custom tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid var(--bg-light);
+}
+
+.table-custom tbody tr:hover {
+    background-color: rgba(212, 175, 55, 0.05);
+    transform: scale(1.01);
+}
+
+.table-custom tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-copper) 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    background: linear-gradient(135deg, var(--accent-copper) 0%, var(--accent-gold) 100%);
+}
+
+.btn-success-custom {
+    background-color: var(--success-green);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-success-custom:hover {
+    background-color: #689f38;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(85, 139, 47, 0.3);
+}
+
+.btn-danger-custom {
+    background-color: var(--danger-red);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-danger-custom:hover {
+    background-color: #d32f2f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+}
+
+.btn-warning-custom {
+    background-color: var(--warning-amber);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-warning-custom:hover {
+    background-color: #fb8c00;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
+}
+
+.btn-secondary-custom {
+    background-color: var(--text-light);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-custom:hover {
+    background-color: var(--text-dark);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   BADGES
+   ======================================== */
+
+.badge-custom {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.badge-disponible {
+    background-color: var(--success-green);
+    color: white;
+}
+
+.badge-ocupada {
+    background-color: var(--danger-red);
+    color: white;
+}
+
+.badge-reservada {
+    background-color: var(--warning-amber);
+    color: white;
+}
+
+.badge-activo {
+    background-color: var(--success-green);
+    color: white;
+}
+
+.badge-inactivo {
+    background-color: #757575;
+    color: white;
+}
+
+/* ========================================
+   DECORACIONES TEMÁTICAS
+   ======================================== */
+
+.decorative-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    margin: 2rem 0;
+    border-radius: 2px;
+}
+
+.icon-decoration {
+    color: var(--accent-gold);
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   ANIMACIONES
+   ======================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .restaurant-logo {
+        font-size: 1.5rem;
+    }
+    
+    .logo-icon {
+        font-size: 2rem;
+    }
+    
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .form-custom {
+        padding: 1.5rem;
+    }
+    
+    .table-custom {
+        font-size: 0.9rem;
+    }
+}

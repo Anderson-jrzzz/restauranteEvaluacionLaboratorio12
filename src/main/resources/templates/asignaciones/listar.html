@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title>Asignaciones Activas - Sabor Gourmet</title>
+</head>
+<body>
+
+<main>
+    <!-- Page Header -->
+    <div class="page-header fade-in-up">
+        <h1>🎫 Asignaciones de Mesas</h1>
+        <p>Gestiona las asignaciones activas de mesas a clientes</p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div th:if="${param.success}" class="alert alert-success alert-dismissible fade show" role="alert">
+        ✅ <strong>¡Mesa asignada exitosamente!</strong> El cliente ha sido asignado a la mesa.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div th:if="${param.finalized}" class="alert alert-info alert-dismissible fade show" role="alert">
+        ✅ <strong>Servicio finalizado.</strong> La mesa ha sido liberada.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div th:if="${param.error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        ❌ <strong>Error:</strong> <span th:text="${param.error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mb-4 d-flex justify-content-between">
+        <a th:href="@{/asignaciones/nueva}" class="btn btn-primary-custom">
+            ➕ Nueva Asignación
+        </a>
+        <a th:href="@{/asignaciones/historial}" class="btn btn-secondary-custom">
+            📋 Ver Historial Completo
+        </a>
+    </div>
+
+    <!-- Asignaciones Activas Table -->
+    <div class="table-custom fade-in-up">
+        <table class="table table-hover mb-0">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>👤 Cliente</th>
+                <th>🪑 Mesa</th>
+                <th>👥 Capacidad</th>
+                <th>🕐 Hora Inicio</th>
+                <th>⏱️ Tiempo Transcurrido</th>
+                <th>📊 Estado</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="asignacion : ${asignaciones}">
+                <td th:text="${asignacion.idAsignacion}"></td>
+                <td>
+                    <strong th:text="${asignacion.cliente.nombreCompleto}"></strong><br>
+                    <small class="text-muted">
+                        📞 <span th:text="${asignacion.cliente.telefono}"></span>
+                    </small>
+                </td>
+                <td>
+                    <span class="badge bg-warning text-dark">
+                        🪑 Mesa <span th:text="${asignacion.mesa.numero}"></span>
+                    </span>
+                </td>
+                <td>
+                    👥 <span th:text="${asignacion.mesa.capacidad}"></span> personas
+                </td>
+                <td th:text="${#temporals.format(asignacion.fechaHoraInicio, 'dd/MM/yyyy HH:mm')}"></td>
+                <td>
+                    <span class="badge bg-info">
+                        ⏱️ En curso
+                    </span>
+                </td>
+                <td>
+                    <span class="badge badge-ocupada">
+                        🔴 ACTIVA
+                    </span>
+                </td>
+                <td class="text-center">
+                    <a th:href="@{'/asignaciones/finalizar/' + ${asignacion.idAsignacion}}" 
+                       class="btn btn-sm btn-success-custom"
+                       onclick="return confirm('¿Finalizar el servicio y liberar la mesa?')"
+                       title="Finalizar servicio">
+                        ✅ Finalizar
+                    </a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(asignaciones)}">
+                <td colspan="8" class="text-center text-muted py-4">
+                    <div class="mb-2" style="font-size: 3rem;">🪑</div>
+                    <p>No hay asignaciones activas en este momento</p>
+                    <a th:href="@{/asignaciones/nueva}" class="btn btn-primary-custom btn-sm">
+                        ➕ Crear Primera Asignación
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Info Card -->
+    <div class="card-custom mt-4">
+        <h5>ℹ️ Información</h5>
+        <p class="mb-2"><strong>Flujo de Asignación:</strong></p>
+        <ol class="mb-0">
+            <li>Registra o selecciona un cliente</li>
+            <li>Asigna una mesa disponible al cliente</li>
+            <li>La mesa cambia automáticamente a estado "OCUPADA"</li>
+            <li>Al finalizar el servicio, la mesa vuelve a estar "DISPONIBLE"</li>
+        </ol>
+    </div>
+
+    <div class="decorative-divider mt-4"></div>
+
+</main>
+
+</body>
+</html>
